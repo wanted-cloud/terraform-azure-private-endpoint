@@ -8,7 +8,7 @@ resource "azurerm_private_endpoint" "this" {
   name                = var.name
   location            = var.location != "" ? var.location : data.azurerm_resource_group.this.location
   resource_group_name = data.azurerm_resource_group.this.name
-  subnet_id           = data.azurerm_subnet.this.id
+  subnet_id           = var.subnet_id
 
   custom_network_interface_name = var.custom_network_interface_name
   tags                          = merge(local.metadata.tags, var.tags)

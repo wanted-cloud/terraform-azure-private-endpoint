@@ -8,13 +8,9 @@ variable "resource_group_name" {
   type        = string
 }
 
-variable "subnet" {
-  description = "The object of the subnet reference in which to create the private endpoint."
-  type = object({
-    name                 = string
-    resource_group_name  = optional(string)
-    virtual_network_name = string
-  })
+variable "subnet_id" {
+  description = "The object ID of the subnet reference in which to create the private endpoint."
+  type        = string
 }
 
 variable "location" {
